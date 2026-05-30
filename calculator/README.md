@@ -26,9 +26,6 @@ With the bundled Maven wrapper (no global Maven needed):
 mvnw.cmd test      # Windows
 ```
 
-Or in IntelliJ IDEA: install the *Cucumber for Java* plugin, then run
-`RunCucumberTest` or right-click `calculator.feature` → Run.
-
 ## Coverage
 
 - Addition, subtraction, multiplication, division — each as a `Scenario Outline`

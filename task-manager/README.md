@@ -36,7 +36,7 @@ task-manager/
 mvnw.cmd test      # Windows
 ```
 
-Or run the console app (run `Main` from your IDE, or from the terminal):
+Run the console app:
 
 ```bash
 ./mvnw -q compile

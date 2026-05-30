@@ -1,42 +1,21 @@
 # Lab 8.2 — Swag Labs (Robot Framework)
 
-UI test suite for the Swag Labs demo store (https://www.saucedemo.com) written with
-**Robot Framework** + the **Browser (Playwright)** library.
+UI test suite for the Swag Labs demo store (https://www.saucedemo.com), written with
+Robot Framework and the Browser (Playwright) library. The account under test is
+parametric via `${USER}` — `standard_user`, `problem_user` or `error_user`.
 
-> Part of **ATS Lab 8** (see the [repo root README](../README.md)). The deliverable is
-> the single file [`tests/swaglabs.robot`](tests/swaglabs.robot); the bugs found on
-> `problem_user` / `error_user` are documented in [`BUGS.md`](BUGS.md).
+The deliverable is [`tests/swaglabs.robot`](tests/swaglabs.robot). The defects observed on
+`problem_user` / `error_user` are recorded in [`BUGS.md`](BUGS.md).
 
-## Setup (once)
+## Running
 
 ```bash
 pip install -r requirements.txt
-rfbrowser init          # downloads the Playwright browsers (large, one-time)
-```
-
-VS Code extensions: **RoboCode** and **Even Better TOML**.
-
-## Run
-
-Develop against `standard_user` (all tests should pass):
-
-```bash
+rfbrowser init
 robot --variable USER:standard_user tests/swaglabs.robot
 ```
 
-Then run once on each problematic user (some tests are expected to fail — that is the
-point; capture the failures for the PDF):
-
-```bash
-robot --variable USER:problem_user tests/swaglabs.robot
-robot --variable USER:error_user   tests/swaglabs.robot
-```
-
-Each run produces `report.html` / `log.html` — good sources for the PDF screenshots.
-Add `--variable HEADLESS:False` to watch the browser, or `--outputdir results` to keep
-runs separate.
-
-## What is covered
+## Coverage
 
 | Test | Store function |
 |------|----------------|
@@ -49,10 +28,7 @@ runs separate.
 | Remove Product From Inventory Page | remove (from inventory) |
 | Complete Checkout Flow | checkout / place order |
 | Sort Products By Price Low To High | sorting |
-| Logout Returns To Login Page | logout / session |
+| Logout Returns To Login Page | logout |
 
-Login is a reusable `Log In As` keyword run before every test (via `Test Setup`), and a
-fresh browser **context per test** avoids the session-persistence quirk the brief warns
-about. The user is parametric (`${USER}`), so the same file runs on any account.
-
-See [`BUGS.md`](BUGS.md) for the bug report from the `problem_user` / `error_user` runs.
+Login is a reusable `Log In As` keyword run before every test (`Test Setup`), and a fresh
+browser context per test keeps each account's session isolated.
