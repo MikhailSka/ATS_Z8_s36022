@@ -1,0 +1,12 @@
+# Robot Framework run artifacts
+output.xml
+log.html
+report.html
+/results/
+/browser/
+# Python
+__pycache__/
+.venv/
+venv/
+# Node (pulled in by rfbrowser init)
+node_modules/

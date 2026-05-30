@@ -1,0 +1,23 @@
+# Java / Maven
+target/
+
+# Robot Framework run artifacts
+output.xml
+log.html
+report.html
+results/
+robotframework-swaglabs/browser/
+
+# Python
+__pycache__/
+.venv/
+venv/
+node_modules/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Browser library log
+playwright-log.txt
